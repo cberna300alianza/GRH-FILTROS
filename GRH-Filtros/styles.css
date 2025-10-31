@@ -1,0 +1,134 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #222;
+  --card-bg: #f8f9fa;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+}
+
+body.dark {
+  --bg-color: #1e1e1e;
+  --text-color: #f0f0f0;
+  --card-bg: #2a2a2a;
+  --card-shadow: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#themeToggle {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+/* ---------- Contenedor de tarjetas ---------- */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: center;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  justify-items: center;
+}
+
+@media (max-width: 700px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 6px var(--card-shadow);
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+  width: 90%;
+  max-width: 330px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px var(--card-shadow);
+}
+
+.card img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.card h2 {
+  font-size: 1rem;
+  margin: 6px 0;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  background-color: #004080;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.card a:hover {
+  background-color: #0066cc;
+}
+
+/* ---------- Última tarjeta centrada ---------- */
+.card.centered {
+  grid-column: span 2;
+  justify-self: center;
+  width: 45%;
+  min-width: 250px;
+}
+
+/* ---------- Pie ---------- */
+footer {
+  margin-top: 30px;
+  padding: 15px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-color);
+  opacity: 0.8;
+}
